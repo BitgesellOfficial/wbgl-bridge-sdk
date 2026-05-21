@@ -10,8 +10,6 @@ import WBGLBridgeSDK, {
 import { WBGLBGLExchangePair } from '../bridge/WBGL'
 
 expect.extend(matchers)
-
-console.log(process.env.evmPrivateKey)
 describe('WBGL class tests on Ethereum', () => {
 
   let WBGLSDKInstance: WBGLBridgeSDK
