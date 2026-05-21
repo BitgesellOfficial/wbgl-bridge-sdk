@@ -81,7 +81,6 @@ const dotenv = require('dotenv')
   const provider = new ethers.providers.JsonRpcProvider(bscProvider)
 
   const evmPrivateKey = process.env.EVM_PRIVATE_KEY
-  console.log(evmPrivateKey)
   const signer = new ethers.Wallet(evmPrivateKey, provider)
   const bnbAddress = await signer.getAddress()
 
