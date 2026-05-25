@@ -191,7 +191,7 @@ export class BGL {
       'Content-Type': 'application/json',
     }
 
-    const submitBbglEndPoint = `${this.bridgeEndpoint}/submit/bgl`
+    const submitBbglEndPoint = `${this.bridgeEndpoint.replace(/\/+$/, '')}/submit/bgl`
     const bridgeResponse = await this._post(submitBbglEndPoint, headers, dataObject) as IBridgeResponse
     return bridgeResponse
   }
