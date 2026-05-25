@@ -1,39 +1,36 @@
-import * as matchers from 'jest-extended'
+import * as matchers from 'jest-extended';
 
-import { IBridgeConfig } from '../types'
+import { IBridgeConfig } from '../types';
 
-import {
-  BGL,
-  BGLWBGLExchangePair,
-  ChainNames,
-  ChaindIds
-} from '../'
+import { BGL, BGLWBGLExchangePair, ChainNames, ChaindIds } from '../';
 
-import {
-  ethers,
-  Wallet
-} from 'ethers'
+import { ethers, Wallet } from 'ethers';
 
+expect.extend(matchers);
+const TIME_OUT_MS = 10 * 1000;
+const hasBridgeIntegrationEnv =
+  process.env.RUN_BRIDGE_INTEGRATION_TESTS === 'true' &&
+  Boolean(process.env.EVM_PRIVATE_KEY) &&
+  Boolean(process.env.BGL_PRIVATEKEY_OR_SEED);
+const describeBridgeIntegration = hasBridgeIntegrationEnv
+  ? describe
+  : describe.skip;
 
-expect.extend(matchers)
-const TIME_OUT_MS = 10 * 1000
+jest.setTimeout(TIME_OUT_MS);
 
-jest.setTimeout(TIME_OUT_MS)
-
-describe('BGL class tests on BNB Chain', () => {
-
-  let BGLInstance: BGL
+describeBridgeIntegration('BGL class tests on BNB Chain', () => {
+  let BGLInstance: BGL;
   // let provider
-  let signer: ethers.Wallet
-  let recepientBNBAddress: string
+  let signer: ethers.Wallet;
+  let recepientBNBAddress: string;
 
   beforeAll(async () => {
-    const bscProviderRpc = 'https://rpc.ankr.com/bsc'
+    const bscProviderRpc = 'https://rpc.ankr.com/bsc';
     // const MNEMONIC = process.env.MNEMONIC as string
     // const bglSeedPhrase = process.env.BGL_SEEDPHRASE
-    const bglPrivateKey = process.env.BGL_PRIVATEKEY_OR_SEED
+    const bglPrivateKey = process.env.BGL_PRIVATEKEY_OR_SEED;
 
-    const provider = new ethers.providers.JsonRpcProvider(bscProviderRpc)
+    const provider = new ethers.providers.JsonRpcProvider(bscProviderRpc);
     // const provider = new ethers.providers.Web3Provider(window.etherum)
 
     const config: IBridgeConfig = {
@@ -43,32 +40,35 @@ describe('BGL class tests on BNB Chain', () => {
       chainId: ChaindIds.BNBSmartChain,
       bridgeEndpoint: 'https://bglswap.com/app/',
       // bglSeedPhrase: bglSeedPhrase
-      bglPrivateKeyOrSeed: bglPrivateKey as string
-    }
+      bglPrivateKeyOrSeed: bglPrivateKey as string,
+    };
 
-    BGLInstance = new BGL(config)
-    signer = new Wallet(config.evmPrivateKey, provider)
-    recepientBNBAddress = await signer.getAddress()
-    console.log('account:', recepientBNBAddress)
-  })
+    BGLInstance = new BGL(config);
+    signer = new Wallet(config.evmPrivateKey, provider);
+    recepientBNBAddress = await signer.getAddress();
+  });
 
   it('test that BGL class instantiates correctly', () => {
-    expect(BGLInstance).toBeInstanceOf(BGL)
-  })
+    expect(BGLInstance).toBeInstanceOf(BGL);
+  });
 
-  it('should swap BGL for WBGL Tokens', async () => {
-    const bglAmountToSwap = 1 // 1BGL
-    const bglTxFee = 0.0001 // minimum txFee of proposed 10,000 satoshis(0.0001BGL)
+  it(
+    'should swap BGL for WBGL Tokens',
+    async () => {
+      const bglAmountToSwap = 1; // 1BGL
+      const bglTxFee = 0.0001; // minimum txFee of proposed 10,000 satoshis(0.0001BGL)
 
-    const bGLWBGLExchangePair: BGLWBGLExchangePair = {
-      recepientWBGLAddress: recepientBNBAddress,
-      bglAmount: bglAmountToSwap,
-      bglFee: bglTxFee
-    }
+      const bGLWBGLExchangePair: BGLWBGLExchangePair = {
+        recepientWBGLAddress: recepientBNBAddress,
+        bglAmount: bglAmountToSwap,
+        bglFee: bglTxFee,
+      };
 
-    const swapResult = await BGLInstance.swapBGLforWBGL(bGLWBGLExchangePair)
-    // console.log(swapResult)
-    expect(swapResult.bglTxHash).toBeDefined()
-    expect(swapResult.rpcResult.error).toBe(null)
-  }, 15 * 1000)
-})
+      const swapResult = await BGLInstance.swapBGLforWBGL(bGLWBGLExchangePair);
+      // console.log(swapResult)
+      expect(swapResult.bglTxHash).toBeDefined();
+      expect(swapResult.rpcResult.error).toBe(null);
+    },
+    15 * 1000,
+  );
+});
