@@ -42,13 +42,14 @@ export class WBGL {
   private readonly provider: Provider
   private readonly chainId: number | string | ChaindIds
   private readonly chainName: string
-  private readonly bridgeEndpoint = 'https://bglswap.com/app/'
+  private readonly bridgeEndpoint: string
   private readonly evmPrivateKey: string
 
   constructor(config: IBridgeConfig) {
     this.provider = config.provider
     this.chainId = config.chainId
     this.chainName = config.chainName
+    this.bridgeEndpoint = config.bridgeEndpoint || 'https://bglswap.com/app/'
     this.evmPrivateKey = config.evmPrivateKey
   }
 
@@ -177,4 +178,3 @@ export class WBGL {
   } /// END OF PRIVATE METHODS
 
 }
-
