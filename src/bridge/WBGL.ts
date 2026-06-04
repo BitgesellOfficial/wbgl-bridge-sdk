@@ -33,6 +33,11 @@ export interface WBGLBGLExchangePairResult {
 }
 
 type Provider = ethers.providers.JsonRpcProvider | ethers.providers.Web3Provider
+const DEFAULT_BRIDGE_ENDPOINT = 'https://bglswap.com/app/'
+
+const normalizeBridgeEndpoint = (endpoint: string): string => (
+  endpoint.endsWith('/') ? endpoint : `${endpoint}/`
+)
 
 export class WBGL {
 
@@ -49,7 +54,7 @@ export class WBGL {
     this.provider = config.provider
     this.chainId = config.chainId
     this.chainName = config.chainName
-    this.bridgeEndpoint = config.bridgeEndpoint || 'https://bglswap.com/app/'
+    this.bridgeEndpoint = normalizeBridgeEndpoint(config.bridgeEndpoint || DEFAULT_BRIDGE_ENDPOINT)
     this.evmPrivateKey = config.evmPrivateKey
   }
 

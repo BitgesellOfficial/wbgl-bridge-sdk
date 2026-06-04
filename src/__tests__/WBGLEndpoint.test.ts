@@ -21,13 +21,16 @@ describe('WBGL bridge endpoint configuration', () => {
     jest.clearAllMocks();
   });
 
-  it('submits WBGL swaps to the configured bridge endpoint', async () => {
+  it.each([
+    ['https://bridge.example.test/app/'],
+    ['https://bridge.example.test/app'],
+  ])('submits WBGL swaps to the configured bridge endpoint %s', async (bridgeEndpoint) => {
     const wbgl = new WBGL({
       evmPrivateKey: `0x${'1'.repeat(64)}`,
       provider: new ethers.providers.JsonRpcProvider(),
       chainName: ChainNames.BNBSmartChain,
       chainId: ChaindIds.BNBSmartChain,
-      bridgeEndpoint: 'https://bridge.example.test/app/',
+      bridgeEndpoint,
       bglPrivateKeyOrSeed: 'unused-for-wbgl',
     });
 
