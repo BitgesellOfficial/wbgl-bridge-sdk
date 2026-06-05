@@ -169,7 +169,7 @@ The following methods have been implemented and tested with coverage on `Ethereu
 
 ## Documentation
 
-For more in-depth information on the SDK's methods, classes, and usage, refer to the [official documentation](https://naftalimurgor.github.io/wbgl-brigde-sdk/).
+For more in-depth information on the SDK's methods, classes, and usage, refer to the [official documentation](https://github.com/BitgesellOfficial/wbgl-bridge-sdk).
 
 Note: For a complete example see `/examples/` 
 
