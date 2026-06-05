@@ -5,7 +5,7 @@
   "main": "build/main/index.js",
   "typings": "build/main/index.d.ts",
   "module": "build/module/index.js",
-  "repository": "https://github.com/naftalimurgor/wbgl-bridge-sdk",
+  "repository": "https://github.com/BitgesellOfficial/wbgl-bridge-sdk",
   "license": "MIT",
   "keywords": [],
   "scripts": {
