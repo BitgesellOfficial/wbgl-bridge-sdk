@@ -167,8 +167,17 @@ export class WBGL {
 
   // @TODO: include Arbitrum, Optimism checks
   private isChainBsc(chainId: string | number): boolean {
-    const bscChainIds: (string | number)[] = ['0x38', '0x61'] // BNB Smart Chain (Mainnet & Testnet) chain IDs
-    return bscChainIds.includes(chainId)
+    // Providers may report EIP-155 IDs as numbers, decimal strings, or hex strings.
+    // Normalize before selecting a token contract; never default BSC 56/97 to ETH.
+    if (typeof chainId !== 'number' && typeof chainId !== 'string') return false
+
+    if (typeof chainId === 'string') {
+      const value = chainId.trim()
+      if (!/^(?:0[xX][0-9a-fA-F]+|[0-9]+)$/.test(value)) return false
+      chainId = Number(value)
+    }
+
+    return Number.isSafeInteger(chainId) && (chainId === 56 || chainId === 97)
   }
 
   private async _getSigner() {
